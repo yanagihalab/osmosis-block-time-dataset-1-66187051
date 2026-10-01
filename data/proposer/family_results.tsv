@@ -1,0 +1,3 @@
+family	windows	interval_count	same_proposer_pairs	same_pct	ge2mode_count	ge2mode_pct	same_long	same_short	different_long	different_short	long_given_same_pct	same_given_long_pct	observed_runs	censored_runs	complete_runs	repeated_complete_runs	max_complete_run_length
+modal_10k	41	410000	16283	3.9714634146341465	83179	20.287560975609757	16283	0	66896	326821	100.0	19.575854482501594	393718	23	393695	16027	5
+timeout_100k	22	2200000	31704	1.4410909090909092	46913	2.132409090909091	22529	9175	24384	2143912	71.06043401463538	48.02293607315669	2168296	0	2168296	31173	7

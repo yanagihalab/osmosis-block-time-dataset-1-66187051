@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset_version": "v1.0.0",
+  "release_date": "2026-10-01",
+  "chain_id": "osmosis-1",
+  "start_height": 1,
+  "end_height": 66187051,
+  "start_time_utc": "2021-06-18T17:00:00Z",
+  "end_time_utc": "2026-07-13T00:57:55.761686683Z",
+  "adjacent_intervals": 66187050,
+  "targeted_windows": 63,
+  "targeted_distinct_intervals": 2610000,
+  "contains_raw_block_database": false,
+  "contains_per_interval_proposer_rows": false,
+  "scope": "Derived aggregate data underlying the manuscript; not the complete archive node or all raw evidence.",
+  "manuscript_title": "Multi-Scale Analysis of Block-Time Variability and Validator-Count Transitions in Osmosis",
+  "manuscript_revision": "2026-10-01",
+  "manuscript_sha256": "91f23faa832e1a98888493776e0ad7fb12154305da51855a1ab7d5c444bb6646",
+  "source_data_freeze": "2026-09-30"
+}

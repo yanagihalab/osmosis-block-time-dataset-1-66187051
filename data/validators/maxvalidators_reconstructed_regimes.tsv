@@ -1,0 +1,8 @@
+start_height	end_height	start_time_utc	max_validators	evidence
+1	2623443	2021-06-18T17:00:00Z	100	boundary-based reconstruction; not every-block parameter queries
+2623444	3986036	2022-01-01T12:32:28.439657567Z	118	boundary-based reconstruction; not every-block parameter queries
+3986037	6287085	2022-04-13T18:07:46.518475088Z	135	boundary-based reconstruction; not every-block parameter queries
+6287086	29794613	2022-10-03T15:51:11.334714337Z	150	boundary-based reconstruction; not every-block parameter queries
+29794614	43200366	2025-02-17T12:24:24.059674872Z	120	boundary-based reconstruction; not every-block parameter queries
+43200367	62322196	2025-09-01T10:40:01.647897295Z	100	boundary-based reconstruction; not every-block parameter queries
+62322197	66187051	2026-05-23T13:14:43.170413089Z	70	boundary-based reconstruction; not every-block parameter queries

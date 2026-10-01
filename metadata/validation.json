@@ -1,0 +1,25 @@
+{
+  "validation_date": "2026-10-01",
+  "status": "PASS",
+  "data_files": 28,
+  "archive_intervals": 66187050,
+  "multiscale_windows": 7348,
+  "validator_regimes": 137,
+  "targeted_windows": 63,
+  "targeted_distinct_intervals": 2610000,
+  "timeout_comparisons": 11,
+  "figure_pdf_page_counts": {
+    "figure1_multiscale.pdf": 1,
+    "figure2_validator_timeline.pdf": 1,
+    "figure3_selected_proposer_atlas.pdf": 8,
+    "figure4_timeout_comparison.pdf": 1,
+    "all_63_proposer_windows.pdf": 63
+  },
+  "table_companions_generated": 8,
+  "aggregate_checks_python": "3.12",
+  "plotting_python": "3.14.5",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "visual_check": "Main-figure contact sheet and selected proposer plot reviewed; label bounds checked programmatically for each figure.",
+  "scope": "Offline checksum, aggregate, coverage and rendering checks. Raw extraction and all source claims were not independently repeated."
+}

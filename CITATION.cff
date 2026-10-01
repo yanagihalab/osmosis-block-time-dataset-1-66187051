@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this dataset and specify the version when reusing it."
+type: dataset
+title: "Osmosis Block-Time Dataset for Heights 1-66187051"
+authors:
+  - family-names: Yanagihara
+    given-names: Takaaki
+version: 1.0.0
+date-released: 2026-10-01
+url: "https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051"
+repository-code: "https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051"
+license: CC-BY-4.0
+abstract: >-
+  Derived aggregate datasets for block-time variability, active-validator-count
+  regimes, historical configuration evidence, and proposer-conditioned interval
+  distributions in Osmosis. Archive coverage is fixed at heights 1-66187051.
+  The targeted proposer sample contains 63 windows and 2610000 distinct intervals.
+  Code is separately licensed under MIT. This release is not an archive-node dump.

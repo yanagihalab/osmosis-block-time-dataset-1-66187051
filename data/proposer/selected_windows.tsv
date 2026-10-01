@@ -1,0 +1,9 @@
+selected_panel	atlas_page	selection_reason	source_window_id	family	event_id	side	active_validator_counts	interval_start_height	interval_end_height	interval_count	different_count	same_count
+a	1	First 120-validator comparison: lower modal-relative rate	w10000_03318	modal_10k			120	33170002	33180001	10000	9853	147
+b	2	First 120-validator comparison: higher modal-relative rate	w10000_03320	modal_10k			120	33190002	33200001	10000	9255	745
+c	3	Second 120-validator comparison: lower modal-relative rate	w10000_04133	modal_10k			120	41320002	41330001	10000	9694	306
+d	4	Second 120-validator comparison: higher rate and run-entry example	w10000_04134	modal_10k			120	41330002	41340001	10000	9110	890
+e	5	Largest modal-relative rate among the completed selected windows	w10000_02171	modal_10k			150	21700002	21710001	10000	9643	357
+f	6	Largest consecutive-proposer frequency among the completed selected windows	w10000_05816	modal_10k			95;96	58150002	58160001	10000	9035	965
+g	7	Before side of the post-July-2024 release pair with highest modal-relative rate	v25.2.1_before	timeout_100k	v25.2.1	before	150	18263116	18363115	100000	97772	2228
+h	8	Corresponding after side; retain the pair rather than only its extreme	v25.2.1_after	timeout_100k	v25.2.1	after	150	18543464	18643463	100000	99329	671

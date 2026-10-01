@@ -1,0 +1,29 @@
+[
+  {
+    "source_filename": "generate_osmosis_manuscript_figures.py",
+    "source_sha256": "237aa9fda8d31c02f407f5c37f2587d05151a2934765c278c12a4ecd6c5f29cf",
+    "functions": [
+      "parse_utc",
+      "load_multiscale_windows",
+      "load_timeout_release_markers",
+      "build_full_history_multiscale"
+    ]
+  },
+  {
+    "source_filename": "curate_manuscript_figures.py",
+    "source_sha256": "52cc830c426d399334ef6f1f2e2c54927e77eb2a4527b9a1054f6f3f6dd380c6",
+    "functions": [
+      "format_axes",
+      "validate_layout",
+      "timeline"
+    ]
+  },
+  {
+    "source_filename": "generate_timeout_variance_histograms.py",
+    "source_sha256": "dea5cd22995138e9b70dc331bd524c0cd4c09f676f19496c3eaa32d42d6bdc96",
+    "functions": [
+      "validate_pair",
+      "draw_panel"
+    ]
+  }
+]
