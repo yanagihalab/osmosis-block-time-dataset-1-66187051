@@ -1,8 +1,13 @@
 # Acquisition and Coverage Notes
 
+**v1.1.0 update:** original `/blockchain` responses and tested extraction are now
+available for two representative proposer windows (20,001 headers / 20,000
+intervals). See [RAW_SUBSET.md](RAW_SUBSET.md) for the exact public files, commands
+and remaining limitations. The 75-case rich-field records are still not included.
+
 ## What This Release Can Reproduce
 
-This release reproduces plotted aggregate distributions, current window-summary
+The v1.0.0 component reproduces plotted aggregate distributions, frozen window-summary
 comparisons and numerical table companions. It preserves source fingerprints and
 window boundaries but does not enable independent repetition of every raw-data
 analysis in the manuscript. The publication package is deliberately separate from
@@ -50,7 +55,8 @@ If obtaining raw data, reuse an existing verified header at a shared endpoint.
 ## Evidence Not Included
 
 - The full raw archive and the 66,187,051-row block-time source.
-- Individual timestamp/proposer rows for the 2,610,000 targeted intervals.
+- Individual timestamp/proposer rows for all 2,610,000 targeted intervals. v1.1.0
+  makes 20,000 of those intervals independently extractable from original RPCs.
 - Raw commit, round, signatures and gas results for the detailed 75-case study.
 - Raw historical MaxValidators state-query responses and the conference-range
   reproduction panel.

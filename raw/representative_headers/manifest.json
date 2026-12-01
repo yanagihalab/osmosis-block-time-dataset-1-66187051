@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "supplement_version": "1.1.0",
+  "aggregate_version": "1.0.0",
+  "packaged_date": "2026-12-02",
+  "chain_id": "osmosis-1",
+  "header_start_height": 41320001,
+  "header_end_height": 41340001,
+  "header_count": 20001,
+  "interval_count": 20000,
+  "rpc_response_count": 1001,
+  "method": "blockchain",
+  "maximum_headers_per_request": 20,
+  "collection_endpoint_recorded": "https://rpc.archive.osmosis.zone",
+  "original_chunk_completed_at_min": "2026-09-29T22:54:35.951891+00:00",
+  "original_chunk_completed_at_max": "2026-09-29T23:13:06.498874+00:00",
+  "raw_bytes_unchanged": true,
+  "raw_response_bodies_unchanged": true,
+  "source_node_endpoint_retested": false,
+  "consensus_signatures_verified": false,
+  "contains_commit_round": false,
+  "contains_execution_gas": false,
+  "selection_basis": "Previously published paired panels c/d; illustrative, not a random validation sample",
+  "windows": [
+    {
+      "window_id": "w10000_04133",
+      "interval_start_height": 41320002,
+      "interval_end_height": 41330001,
+      "original_panel": "c",
+      "selection": "Previously published lower-rate comparison"
+    },
+    {
+      "window_id": "w10000_04134",
+      "interval_start_height": 41330002,
+      "interval_end_height": 41340001,
+      "original_panel": "d",
+      "selection": "Previously published higher-rate comparison"
+    }
+  ],
+  "chunks": [
+    {
+      "path": "chunks/headers_41320001_41322000.jsonl.gz",
+      "manifest_path": "chunks/headers_41320001_41322000.jsonl.manifest.json",
+      "start_height": 41320001,
+      "end_height": 41322000,
+      "bytes": 647579,
+      "sha256": "db7837217f8c7811a25e7effc5d09ebf5259b585ff0f9f770f09430ae4d733fa",
+      "manifest_sha256": "72de83dd2829860427164f7f6b8b9cf4b79d94a6ddd496fa688d6103dd75a8e8"
+    },
+    {
+      "path": "chunks/headers_41322001_41324000.jsonl.gz",
+      "manifest_path": "chunks/headers_41322001_41324000.jsonl.manifest.json",
+      "start_height": 41322001,
+      "end_height": 41324000,
+      "bytes": 616669,
+      "sha256": "bd4811997b63e34940a75f297a03f4c89c3039ded14e8c28bef3a1fbd60d9df4",
+      "manifest_sha256": "e4a6db40728f009263fd18ee6d2e2b8320e9ac90b8f13d4d20e2552fbbc6a437"
+    },
+    {
+      "path": "chunks/headers_41324001_41326000.jsonl.gz",
+      "manifest_path": "chunks/headers_41324001_41326000.jsonl.manifest.json",
+      "start_height": 41324001,
+      "end_height": 41326000,
+      "bytes": 594200,
+      "sha256": "82f9aafb1041dd930738391e88156d0ecbdb0a50e31939746c1501badfe7a9bd",
+      "manifest_sha256": "8c442fc237370fcc17cb1e9a212434e8d724fda843fa65d78918beced8141198"
+    },
+    {
+      "path": "chunks/headers_41326001_41328000.jsonl.gz",
+      "manifest_path": "chunks/headers_41326001_41328000.jsonl.manifest.json",
+      "start_height": 41326001,
+      "end_height": 41328000,
+      "bytes": 611502,
+      "sha256": "3bd824ff24f47b8a6a6c58f7f8f62fce38b5e5d48aa1ac721933084513ce6cb9",
+      "manifest_sha256": "e9d48ad4f11072b58f8b53da71966300a0ef922428d2c8d5bbfa98f2704c34b9"
+    },
+    {
+      "path": "chunks/headers_41328001_41330000.jsonl.gz",
+      "manifest_path": "chunks/headers_41328001_41330000.jsonl.manifest.json",
+      "start_height": 41328001,
+      "end_height": 41330000,
+      "bytes": 612217,
+      "sha256": "b3be722f005ff05a1c13bdc3a1643ce11e040a6945ba7e66010bdd144be59971",
+      "manifest_sha256": "8a730d4e45ae3b0eb3d1f3e13b9364ee0d913bd3b04222b6d5adb37f87db57da"
+    },
+    {
+      "path": "chunks/headers_41330001_41330001.jsonl.gz",
+      "manifest_path": "chunks/headers_41330001_41330001.jsonl.manifest.json",
+      "start_height": 41330001,
+      "end_height": 41330001,
+      "bytes": 888,
+      "sha256": "e2f528fe388de755f839c39081dc5f7e1dc544baea6569e51752c7d44f8f7300",
+      "manifest_sha256": "d8c3d88bbf172124cac9b2a384f6d8ef8826a585f03b2c86dd955a975070ec5a"
+    },
+    {
+      "path": "chunks/headers_41330002_41332001.jsonl.gz",
+      "manifest_path": "chunks/headers_41330002_41332001.jsonl.manifest.json",
+      "start_height": 41330002,
+      "end_height": 41332001,
+      "bytes": 612820,
+      "sha256": "ae7f245ad51aece244ad48a6b0e5b8cb9f150f584f41ece78b8be9497ed92c57",
+      "manifest_sha256": "032b16dcfae6656c57fdf719353e6585ca25372728f0509ce332ec11fb5e5af9"
+    },
+    {
+      "path": "chunks/headers_41332002_41334001.jsonl.gz",
+      "manifest_path": "chunks/headers_41332002_41334001.jsonl.manifest.json",
+      "start_height": 41332002,
+      "end_height": 41334001,
+      "bytes": 613632,
+      "sha256": "079f6ef322637fcd0667d78ff0a160fcd997348d6d38c2d0fc45718e84b87cf8",
+      "manifest_sha256": "f400323f55eba9ed0022c85deb1ff704c06de2c0d420a4d69a670d829d6abf78"
+    },
+    {
+      "path": "chunks/headers_41334002_41336001.jsonl.gz",
+      "manifest_path": "chunks/headers_41334002_41336001.jsonl.manifest.json",
+      "start_height": 41334002,
+      "end_height": 41336001,
+      "bytes": 606739,
+      "sha256": "f408d2169b554fe32f3a0340942e0d52993f292733c54d426a17221eaa80ae00",
+      "manifest_sha256": "be14aa8216752fe4a67a1e3baaa51b1501534e4e0ccf028451bd1fae1d06befb"
+    },
+    {
+      "path": "chunks/headers_41336002_41338001.jsonl.gz",
+      "manifest_path": "chunks/headers_41336002_41338001.jsonl.manifest.json",
+      "start_height": 41336002,
+      "end_height": 41338001,
+      "bytes": 607722,
+      "sha256": "b770297d9d1baffbd6dad15ec98d000ca92a50560d8f65862a7abde3f2ce46da",
+      "manifest_sha256": "4162a70a2ed4fa864d9c11f00f25c9343dc27ded4661286bacf1ba8460bb3fd5"
+    },
+    {
+      "path": "chunks/headers_41338002_41340001.jsonl.gz",
+      "manifest_path": "chunks/headers_41338002_41340001.jsonl.manifest.json",
+      "start_height": 41338002,
+      "end_height": 41340001,
+      "bytes": 602070,
+      "sha256": "04b4aad9202c8abd219cd2ba39923635429b9c0442d6a87c272efbec8954e4e3",
+      "manifest_sha256": "a12bcca878571e73090314ab06fb1925ee39f87208312accc954cef14083f97a"
+    }
+  ],
+  "response_index_sha256": "12ae201f8d31383c249a3111dbd6f589932d9a732a87a3e4fb09692161fc7a08"
+}

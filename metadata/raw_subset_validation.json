@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "Two representative header windows only; not a full-archive or 75-case audit",
+  "header_count": 20001,
+  "interval_count": 20000,
+  "windows": 2,
+  "raw_rpc_response_count": 1001,
+  "raw_chunks": 11,
+  "consecutive_intervals": 1196,
+  "exact_histogram_cells_matched": 244,
+  "nanosecond_timestamp_differences": true,
+  "header_hash_links_checked": 20000,
+  "independently_verified_consensus_signatures": false,
+  "rich_fields": {
+    "commit_round": "NOT_COLLECTED",
+    "execution_gas": "NOT_COLLECTED"
+  },
+  "source_manifest_sha256": "6c35dd964fbd0467a7788124ba0b2d0da90d8984a7d57894e1872b43424c9837",
+  "comparison_inputs": {
+    "data/proposer/window_summary.tsv": "13a5cac63db763135041b2af4b600131f808ed55175233e01a147d04dafdeda9",
+    "data/proposer/histogram_bins.tsv": "8fb7c89a2ca778b925716c1f342d55d8083e3e1c50b1bacb271f5c7b899ddc03"
+  },
+  "code_sha256": {
+    "scripts/raw_headers.py": "182a58294ef8c9482c301843902747871604087e392f4ac74f3f2df394e2a958",
+    "scripts/reproduce_raw_subset.py": "49005ff90e311349657c740a123ab0874b9015486fcb599479b0ec9600055005"
+  },
+  "output_sha256": {
+    "headers.tsv": "122a81a6b579966f37a3f0bf13e5b0a83604fa987cf775fc623aa41658e68859",
+    "histogram_bins.tsv": "e69f6bfc1908b5aabd874548424455a68ac3fbc59464c1be7eebc164147a594c",
+    "intervals.tsv": "17bec47ff30705e633cb7c2ea2aec020562d9769122dbde3a75ff6f7cbea4408",
+    "window_summary.tsv": "58fc3277941a847fbd86a5f891209f2b9d420fb890c3ff9419c74f48b4edfcf3"
+  }
+}

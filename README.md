@@ -8,9 +8,38 @@ supports reproduction of that snapshot's four figures and numeric companions to 
 eight tables. It does not contain every raw block header, proposer interval,
 transaction, commit, or historical state-query response used by the wider study.
 
-**Documentation clarification: 2 December 2026.** Figure/table numbers below refer
-to the frozen snapshot, not necessarily a later manuscript revision. This update
-does not replace the v1.0.0 data, recompute results, or publish new raw evidence.
+**Version 1.1.0 adds representative raw header evidence (2 December 2026).**
+Original RPC responses for two previously displayed proposer windows are now
+included, with tested extraction and reconciliation code. The 28 v1.0.0 aggregate
+files remain unchanged. Figure/table numbers refer to the frozen manuscript
+snapshot, not a later revision. This supplement does not change the manuscript.
+
+## New: Representative Raw Data
+
+See [the raw-data guide](docs/RAW_SUBSET.md) for provenance, exact field definitions,
+boundary handling, tests and optional fresh acquisition.
+
+| Interval-ending heights | Intervals | Consecutive proposer | Published panel |
+|---|---:|---:|---|
+| 41,320,002-41,330,001 | 10,000 | 306 | Figure 3(c) |
+| 41,330,002-41,340,001 | 10,000 | 890 | Figure 3(d) |
+
+The approximately 6 MiB [raw package](raw/representative_headers) retains 1,001
+original RPC response bodies in 11 unchanged gzip chunks, covering 20,001 unique
+headers. Both windows are illustrative, outcome-selected examples, not an
+independent random sample. Commit rounds, gas records and the separate 75-case
+study are **not** included.
+
+```sh
+python3 scripts/verify.py
+python3 -m unittest discover -s tests -v
+python3 scripts/reproduce_raw_subset.py --out outputs/raw_subset
+```
+
+All three commands use the Python standard library. Use a new output directory
+for each raw-data reproduction. Expected results: **20,000 intervals, 1,196
+consecutive intervals and 244 exactly matched histogram cells**. See
+[the raw reproduction audit](metadata/raw_subset_validation.json).
 
 ## Start Here
 
@@ -29,15 +58,16 @@ does not replace the v1.0.0 data, recompute results, or publish new raw evidence
 | Verify file integrity and aggregate arithmetic | Yes | `SHA256SUMS`, inventory and offline verifier |
 | Redraw the released figures and export table companions | Yes | Published summary rows and histogram counts |
 | Check window coverage, group totals and reported conditional rates | Yes, at aggregate level | Height bounds, denominators and contingency tables |
-| Re-extract timestamps, estimate quantiles/modes, or classify individual proposer pairs | No | Per-header/per-interval source records and original extraction pipeline are not bundled |
+| Re-extract timestamps, estimate quantiles/modes, or classify individual proposer pairs | Yes for the two raw-subset windows only | Original response bodies and standalone tested extractor; not all 63 windows/full archive |
 | Audit the 75 slow intervals' round, participation and workload joins | No | Original rich-field responses and field-presence audit are not bundled |
 | Replay the proposer scheduler or infer validator membership/jail history | No | Counts alone do not supply identities, powers, priorities or historical state |
 
-A successful `verify.py` run establishes consistency **within the published
-aggregates**, not independent validation of the original collection, classification,
-or causal interpretation. The release contains reproduction scripts, not an
-end-to-end archive downloader. Acquisition guidance is provided separately in
-[docs/ACQUISITION.md](docs/ACQUISITION.md).
+A successful `verify.py` run establishes checksums and consistency **within the
+published aggregates**. `reproduce_raw_subset.py` additionally checks extraction
+and classification for two windows. Neither authenticates consensus signatures or
+establishes a causal interpretation. There is no end-to-end full-archive downloader;
+the optional new collector is limited to the representative 20,001-header range.
+See [acquisition notes](docs/ACQUISITION.md).
 
 ## Fixed Coverage
 
@@ -60,7 +90,7 @@ counted three times as independent observations.
 
 ## Download
 
-Use the [versioned release](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.0.0)
+Use the [v1.1.0 release](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.1.0)
 or clone this repository. See [CITATION.cff](CITATION.cff) for attribution.
 
 ```sh
@@ -75,10 +105,13 @@ histogram totals, family aggregates, and population-variance consistency.
 
 Expected output includes `"status": "PASS"`, `"data_files": 28`,
 `"targeted_windows": 63`, `"targeted_distinct_intervals": 2610000`, and
-`"raw_data_reanalysis": false`. A failed check exits with an error; do not ignore it
+`"raw_data_reanalysis": false` (this is the unchanged aggregate verifier; run the
+separate raw-subset extractor above for raw-data checks). A failed check exits with an error; do not ignore it
 or regenerate checksums to conceal a mismatch.
 
-For the original release exactly, use `git clone --branch v1.0.0 --depth 1` with
+For this raw supplement exactly, use `git clone --branch v1.1.0 --depth 1` with the
+repository URL. The original [aggregate-only v1.0.0](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.0.0)
+remains available: use `git clone --branch v1.0.0 --depth 1` with
 the repository URL above in a separate directory. The default branch can contain
 later documentation clarifications. Record `git rev-parse HEAD` alongside the
 dataset version. Verify files against the `SHA256SUMS` from the **same checkout**;
@@ -146,10 +179,15 @@ git rev-parse HEAD
 | [`data/proposer`](data/proposer) | 63 window summaries, two families, conditional counts, run summaries, histograms and selected panels | Figure 3; Tables 6-7 |
 | [`data/timeout`](data/timeout) | 11 filtered before-after pairs, bins, modal rates, exclusions and width sensitivity | Figure 4; Table 8 |
 | [`data/history`](data/history) | Release/code evidence, URLs, configuration stages, candidate on-chain changes | Table 1; Figure 1(e) |
+| [`raw/representative_headers`](raw/representative_headers) | Original header RPC bodies, chunk manifests and response hashes | Two Figure 3 windows; v1.1.0 supplement |
 
-The full file inventory, row counts, sizes, original/public hashes and manuscript
+The aggregate file inventory, row counts, sizes, original/public hashes and manuscript
 roles are in [`metadata/datasets.tsv`](metadata/datasets.tsv). Fields and
 denominators are explained in [the data dictionary](docs/DATA_DICTIONARY.md).
+Raw-file provenance is separate in
+[`raw/representative_headers/manifest.json`](raw/representative_headers/manifest.json).
+`metadata/snapshot.json` and `metadata/validation.json` remain historical v1.0.0
+records; the new raw audit does not overwrite them.
 `scripts/reproduce_tables.py` exports numeric companion TSVs rather than the
 typeset manuscript tables; it omits explanatory prose and citations from tables.
 
@@ -296,11 +334,17 @@ raw timestamps, or the rich-field case-study joins. See
 [acquisition and coverage notes](docs/ACQUISITION.md) before obtaining additional
 data. No unavailable data are presented as downloadable release assets.
 
+**v1.1.0 exception:** raw headers and extraction code are now available for the two
+specified proposer windows. Their timestamp differences, modal estimates and
+pair classifications can be recomputed. The rest of this section describes what
+is still needed for the remaining archive and the rich-field case study.
+
 ### Extraction and audit contract for additional raw data
 
 The intended evidence path is `RPC responses -> validated headers/state -> aligned
-interval records -> window statistics/bins -> figures/tables`. Only the last two
-stages are reproducible with the files in this release. For a new raw-data audit:
+interval records -> window statistics/bins -> figures/tables`. v1.0.0 supplies the
+last two stages; v1.1.0 also supplies the raw-to-summary stages for its two-window
+subset, but not rich-field or full-archive extraction. For a new raw-data audit:
 
 1. Fix the chain, height range, node/application versions, query method and
    collection time. Record the snapshot endpoints and response checksums; retain
@@ -335,8 +379,9 @@ stages are reproducible with the files in this release. For a new raw-data audit
    exclusion ledger and raw-to-aggregate reconciliation together. Redrawing a
    histogram or passing checksums is not a substitute for this validation.
 
-These are requirements for an auditable extension, **not a claim that this release
-has completed those checks**. For the detailed 75-case results, missing-field
+Steps 1-3 and the header-derived parts of step 8 are now demonstrated for the two
+raw windows. This is **not a claim that every check above is complete**. For the
+detailed 75-case results, missing-field
 handling and lag alignment remain unverified by the public package; treat that
 evidence as exploratory rather than a validated diagnostic test.
 
@@ -344,7 +389,7 @@ evidence as exploratory rather than a validated diagnostic test.
 
 | Required material or analysis | Public release status |
 |---|---|
-| Representative raw proposer window, including contextual headers and extractor | Not included |
+| Representative raw proposer window, including contextual headers and extractor | Included for two windows; [guide and verification](docs/RAW_SUBSET.md) |
 | Raw 75-case slow-episode evidence and reference observations, with presence/lag audit | Not included |
 | Historical setting-query responses backing reconstructed boundaries | Hashes/provenance only; response bodies not included |
 | Per-proposer eligibility records and six-setting modal-sensitivity outputs | Not included; baseline aggregates cannot reproduce these analyses |
@@ -391,14 +436,15 @@ Please distinguish an aggregate reproduction issue from a request for raw eviden
 
 ## Licenses and Attribution
 
-- Data in `data/` and metadata/documentation: **CC BY 4.0**, see
+- Data in `data/` and `raw/`, and metadata/documentation: **CC BY 4.0**, see
   [LICENSE-DATA](LICENSE-DATA).
-- Project-authored code in `scripts/`: **MIT**, see [LICENSE-CODE](LICENSE-CODE).
+- Project-authored code in `scripts/` and `tests/`: **MIT**, see [LICENSE-CODE](LICENSE-CODE).
 - Linked Osmosis, Cosmos SDK, CometBFT, forum and third-party materials retain
   their respective rights. Full third-party source archives and articles are not
   redistributed here. Dependencies retain their own licenses.
 
-Attribute this dataset to Takaaki Yanagihara, cite version 1.0.0 and its repository
+Attribute this dataset to Takaaki Yanagihara, cite the version actually used (1.1.0
+for this raw supplement, 1.0.0 for the original aggregates) and its repository
 URL, and identify any modifications you make. No DOI or publication acceptance is
 claimed for this dataset or manuscript.
 
@@ -416,8 +462,9 @@ claimed for this dataset or manuscript.
   75事例の詳細なcommit・round・gasデータは含みません。
 - 検証スクリプトのPASSは、公開集計の整合性の確認です。元データの抽出、
   欠損値処理、commitの高さ対応まで独立に検証できたことを意味しません。
-- 2026年12月2日の更新は説明の拡充のみです。代表的な生データの追加公開、
-  詳細事例の再監査、選出に依存しない全期間再分析は別途必要です。
+- v1.1.0では既存図の比較2窓について生RPC応答1,001件と抽出手順を追加しました。
+  20,001ヘッダーから20,000区間を再計算でき、連続担当1,196件と全244ビンが一致します。
+  詳細75事例の再監査、選出に依存しない全期間再分析は別途必要です。
 
 検証: `python3 scripts/verify.py`。
 再描画: `python3 scripts/reproduce_figures.py --all-windows`。
