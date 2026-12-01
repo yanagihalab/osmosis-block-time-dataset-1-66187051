@@ -1,5 +1,8 @@
 # Representative Raw Header Evidence (v1.1.0)
 
+Historical two-window fixture, retained for regression tests. The current
+publication scope is **all 63 completed windows**; see [ALL_WINDOWS.md](ALL_WINDOWS.md).
+
 This supplement publishes **original RPC response bodies**, not reconstructed
 headers or synthetic examples. It enables independent timestamp/proposer
 extraction for two previously published windows. It does not add a new empirical

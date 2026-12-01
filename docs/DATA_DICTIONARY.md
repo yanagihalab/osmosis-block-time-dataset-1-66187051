@@ -1,8 +1,9 @@
 # Data Dictionary
 
-This dictionary describes the unchanged v1.0.0 aggregate tables. For the v1.1.0
-raw RPC envelope, extraction schema and per-interval outputs, see
-[RAW_SUBSET.md](RAW_SUBSET.md). Rich-field round/gas data are not supplied.
+This dictionary describes the unchanged v1.0.0 aggregate tables. For the all-63
+window evidence types, extraction schema and per-interval outputs, see
+[ALL_WINDOWS.md](ALL_WINDOWS.md). The earlier two-window envelope specification
+remains in [RAW_SUBSET.md](RAW_SUBSET.md). Rich-field round/gas data are not supplied.
 
 All tabular files are UTF-8 TSV with one header row. Empty cells indicate not
 applicable, unavailable or unverified values, **not zero**. Timestamps explicitly

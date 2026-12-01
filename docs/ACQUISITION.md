@@ -1,9 +1,10 @@
 # Acquisition and Coverage Notes
 
-**v1.1.0 update:** original `/blockchain` responses and tested extraction are now
-available for two representative proposer windows (20,001 headers / 20,000
-intervals). See [RAW_SUBSET.md](RAW_SUBSET.md) for the exact public files, commands
-and remaining limitations. The 75-case rich-field records are still not included.
+**v1.2.0 update:** evidence and tested extraction are available for **all 63**
+completed proposer windows (2,610,065 acquired headers / 2,610,000 intervals).
+33 windows have original `/blockchain` responses; 30 have original-header
+projections, not full original RPC bodies. See [ALL_WINDOWS.md](ALL_WINDOWS.md)
+for files, commands and limitations. The 75-case rich-field records are not included.
 
 ## What This Release Can Reproduce
 
@@ -49,14 +50,16 @@ bounded failures, keep response checksums, and report gaps explicitly.
 The 63 targeted windows are fully analysed in this aggregate release. Their
 interval-ending ranges are pairwise disjoint. Acquisition ranges may overlap at
 contextual endpoints; those context headers are not additional analysed intervals.
-The inventory describes the original retrieval plan, not downloadable raw assets.
-If obtaining raw data, reuse an existing verified header at a shared endpoint.
+The inventory describes the original retrieval plan; the v1.2.0 asset manifest
+maps every window to its downloadable evidence. Reuse these assets instead of
+querying the same headers again. For additional ranges, reuse an existing verified
+header at a shared endpoint.
 
 ## Evidence Not Included
 
 - The full raw archive and the 66,187,051-row block-time source.
-- Individual timestamp/proposer rows for all 2,610,000 targeted intervals. v1.1.0
-  makes 20,000 of those intervals independently extractable from original RPCs.
+- Full original RPC bodies for the 30 header-projection windows. All 2,610,000
+  targeted intervals can nevertheless be reconstructed from the released headers.
 - Raw commit, round, signatures and gas results for the detailed 75-case study.
 - Raw historical MaxValidators state-query responses and the conference-range
   reproduction panel.
