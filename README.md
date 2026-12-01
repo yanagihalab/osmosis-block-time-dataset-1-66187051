@@ -1,12 +1,43 @@
 # Osmosis Block-Time Dataset, Heights 1-66,187,051
 
 Derived research data for **Multi-Scale Analysis of Block-Time Variability and
-Validator-Count Transitions in Osmosis**, manuscript revision of 1 October 2026.
+Validator-Count Transitions in Osmosis**, manuscript snapshot of 1 October 2026.
 
 **Version 1.0.0 is an aggregate-data release, not an archive-node dump.** It
-supports reproduction of the current four figures and numeric companions to the
+supports reproduction of that snapshot's four figures and numeric companions to the
 eight tables. It does not contain every raw block header, proposer interval,
 transaction, commit, or historical state-query response used by the wider study.
+
+**Documentation clarification: 2 December 2026.** Figure/table numbers below refer
+to the frozen snapshot, not necessarily a later manuscript revision. This update
+does not replace the v1.0.0 data, recompute results, or publish new raw evidence.
+
+## Start Here
+
+- [What is independently reproducible?](#reproducibility-boundary)
+- [Download and verify](#download)
+- [Regenerate figures and table companions](#reproduce-figures-and-tables)
+- [Find inputs, outputs and field definitions](#data-and-manuscript-map)
+- [Check analysis units and denominators](#definitions-and-denominators)
+- [Understand raw-data requirements and outstanding evidence](#raw-data-and-scope-limitations)
+- [Report a reproduction problem](#troubleshooting-and-reporting)
+
+## Reproducibility Boundary
+
+| Task | Possible from this release alone? | Evidence available |
+|---|---|---|
+| Verify file integrity and aggregate arithmetic | Yes | `SHA256SUMS`, inventory and offline verifier |
+| Redraw the released figures and export table companions | Yes | Published summary rows and histogram counts |
+| Check window coverage, group totals and reported conditional rates | Yes, at aggregate level | Height bounds, denominators and contingency tables |
+| Re-extract timestamps, estimate quantiles/modes, or classify individual proposer pairs | No | Per-header/per-interval source records and original extraction pipeline are not bundled |
+| Audit the 75 slow intervals' round, participation and workload joins | No | Original rich-field responses and field-presence audit are not bundled |
+| Replay the proposer scheduler or infer validator membership/jail history | No | Counts alone do not supply identities, powers, priorities or historical state |
+
+A successful `verify.py` run establishes consistency **within the published
+aggregates**, not independent validation of the original collection, classification,
+or causal interpretation. The release contains reproduction scripts, not an
+end-to-end archive downloader. Acquisition guidance is provided separately in
+[docs/ACQUISITION.md](docs/ACQUISITION.md).
 
 ## Fixed Coverage
 
@@ -42,10 +73,23 @@ python3 scripts/verify.py
 download anything. It checks checksums, coverage, window overlap, denominators,
 histogram totals, family aggregates, and population-variance consistency.
 
+Expected output includes `"status": "PASS"`, `"data_files": 28`,
+`"targeted_windows": 63`, `"targeted_distinct_intervals": 2610000`, and
+`"raw_data_reanalysis": false`. A failed check exits with an error; do not ignore it
+or regenerate checksums to conceal a mismatch.
+
+For the original release exactly, use `git clone --branch v1.0.0 --depth 1` with
+the repository URL above in a separate directory. The default branch can contain
+later documentation clarifications. Record `git rev-parse HEAD` alongside the
+dataset version. Verify files against the `SHA256SUMS` from the **same checkout**;
+the original release tag is not rewritten by documentation updates.
+
 ## Reproduce Figures and Tables
 
 Python 3.10 or later is required. Plotting uses NumPy and Matplotlib; table export
-uses only the standard library.
+uses only the standard library. No GPU, archive node, SSH access, RPC credentials,
+or manuscript/LaTeX installation is needed for these commands. Dependency
+installation requires package access; verification and plotting then run offline.
 
 ```sh
 python3 -m venv .venv
@@ -56,11 +100,42 @@ python3 scripts/reproduce_tables.py
 python3 scripts/reproduce_figures.py --all-windows
 ```
 
-Outputs go to `outputs/`. Figures are PDF and 300-dpi PNG. Figure 3 is an eight-page
-atlas, one selected window per page; the paper places these panels in two 2x2
-groups. `--all-windows` additionally creates the complete 63-page proposer atlas.
+Run these commands from the repository root. Outputs go to `outputs/`; rerunning
+replaces files with the same generated names, not the input TSVs. Without
+`--all-windows`, only the main figure products are generated. Use
+`python3 scripts/reproduce_figures.py --out /path/to/new/figures` to choose a
+different figure destination; table export has no output-directory option.
+
+| Generated product | Contents |
+|---|---|
+| `outputs/tables/table1_*.tsv` through `table8_*.tsv` | Eight numeric table companions |
+| `outputs/figures/figure1_multiscale.pdf` and `.png` | Multi-scale timing statistics and selected event markers |
+| `outputs/figures/figure2_validator_timeline.pdf` and `.png` | Active counts and reconstructed MaxValidators |
+| `outputs/figures/figure3_selected_proposer_atlas.pdf` | Eight selected windows, one per page |
+| `outputs/figures/figure3_01.png` through `figure3_08.png` | Individual selected-window panels at 300 dpi |
+| `outputs/figures/figure4_timeout_comparison.pdf` and `.png` | Two illustrative release-aligned comparisons: v14.0.0 and v21.1.4 |
+| `outputs/figures/all_63_proposer_windows.pdf` | Optional complete 63-page proposer atlas |
+| `outputs/figures/*_pages.tsv` | Atlas page-to-window/height lookup tables |
+
+The frozen manuscript arranges the eight Figure 3 panels in two 2x2 groups; the
+reproduction script exports individual pages. It does not typeset the manuscript.
+All 11 timeout pairs have published bins, but the Figure 4 renderer displays only
+the two listed examples. The all-window atlas is PDF-only, not 63 additional PNGs.
 Font rendering and PDF metadata can vary with software versions; data and numeric
 values are fixed by checksums, not by a byte-for-byte PDF equivalence claim.
+
+[`requirements.txt`](requirements.txt) specifies compatible ranges, not a locked
+environment. The original recorded versions and check scope are in
+[`metadata/validation.json`](metadata/validation.json). The documentation update
+was also checked with Python 3.12.14, NumPy 2.3.5 and Matplotlib 3.11.2. Record your
+environment when reporting a reproduction:
+
+```sh
+python3 --version
+python3 -m pip show numpy matplotlib
+python3 -m pip freeze
+git rev-parse HEAD
+```
 
 ## Data and Manuscript Map
 
@@ -78,22 +153,112 @@ denominators are explained in [the data dictionary](docs/DATA_DICTIONARY.md).
 `scripts/reproduce_tables.py` exports numeric companion TSVs rather than the
 typeset manuscript tables; it omits explanatory prose and citations from tables.
 
-## Essential Interpretation Rules
+Useful entry points within the 28 public data files:
 
-- A block interval is a difference between adjacent block-header timestamps,
-  not a directly measured network or consensus execution duration.
-- Archive-wide windows contain **intervals**. A 10,000-interval window uses
-  10,001 timestamps. The legacy `window_blocks` field in the archive summary is
-  an interval-count width; it must not be interpreted as a block count.
-- The mode estimate is the centre of the most populated 0.25-second bin, anchored
-  at zero, over all retained durations. Ties use the lowest-time bin. Long means
-  interval **greater than or equal to twice this centre**, not twice the median.
-- Consecutive proposer means equal proposers at the two endpoint heights. Legacy
-  column names containing `same` encode this same adjacency definition. A run is
-  a different unit; boundary-censored runs are not complete-run observations.
+| File | Rows | Unit / key |
+|---|---:|---|
+| [`daily_intervals.tsv`](data/archive/daily_intervals.tsv) | 1,849 | Observed UTC date; count, mean (`avg`), p95 and maximum in seconds |
+| [`multiscale_windows.tsv`](data/archive/multiscale_windows.tsv) | 7,348 | `(window_blocks, window_index)`; height bounds and timing summaries |
+| [`active_count_regimes.tsv`](data/validators/active_count_regimes.tsv) | 137 | Contiguous block-height range with one measured count |
+| [`maxvalidators_reconstructed_regimes.tsv`](data/validators/maxvalidators_reconstructed_regimes.tsv) | 7 | Reconstructed setting range; not a membership list |
+| [`analysis_windows.tsv`](data/proposer/analysis_windows.tsv) | 63 | Analysis/acquisition bounds and original selection metadata |
+| [`window_summary.tsv`](data/proposer/window_summary.tsv) | 63 | `window_id`; group counts and whole-window statistics |
+| [`family_results.tsv`](data/proposer/family_results.tsv) | 2 | Pooled counts for `modal_10k` and `timeout_100k` |
+| [`histogram_bins.tsv`](data/proposer/histogram_bins.tsv) | 7,686 | Window, proposer class, bin; includes overflow counts |
+| [`transition_window_metrics.tsv`](data/validators/transition_window_metrics.tsv) | 12 | Two transitions x three widths x two sides |
+| [`window_statistics.tsv`](data/timeout/window_statistics.tsv) | 22 | Eleven events x before/after; filtered retained counts |
+
+TSVs use UTF-8, a header row and tab delimiters. Heights are integers; timestamps
+ending in `Z` are UTC. Duration units are seconds unless a field explicitly ends
+in `_ns`; variance is in seconds squared and percentages are in [0,100]. Empty
+cells are not zeros. Join proposer files by window ID, not display order; use
+`selected_windows.tsv` or an atlas page index to interpret figure panels. Consult
+the data dictionary for fields whose height conventions differ between families.
+
+## Definitions and Denominators
+
+### Timing, thresholds and conditional probabilities
+
+Let `t_h` be the header timestamp and `p_h` the proposer address at height `h`:
+
+```text
+interval ending at h:     delta_h = (t_h_ns - t_(h-1)_ns) / 1,000,000,000
+consecutive indicator:    C_h = 1 if p_h == p_(h-1), otherwise 0
+modal threshold in W:     q_W = 2 * estimated_mode_W
+long-interval indicator:  L_h = 1 if delta_h >= q_W, otherwise 0
+modal-relative rate [%]:  100 * sum(L_h) / n_W
+consecutive rate [%]:     100 * sum(C_h) / n_W
+long given consecutive:   100 * sum(C_h * L_h) / sum(C_h)
+consecutive given long:   100 * sum(C_h * L_h) / sum(L_h)
+```
+
+The last two percentages answer different questions. A zero conditioning
+denominator is undefined, not an observed 0%. Each family's conditional rate is
+computed from **summed counts**, not an unweighted average of window percentages.
+Each interval retains its own window's threshold when pooling.
+
+The mode is estimated from all retained durations with bins `[k*b,(k+1)*b)`,
+`b = 0.25 s` and origin zero. The lowest-time bin wins a tie; its centre is the
+estimate. This is not the maximum frequency, median, mean, or a fitted density's
+mode. Exact threshold equality is included. Changing bin width or origin can
+change both rates and rankings; the baseline aggregate does not establish
+robustness to those changes. Binned counts with an open-ended tail cannot recover
+arbitrary new thresholds, exact ECDFs, or raw-data sensitivity analyses.
+
+p95 and p99 denote the 95th and 99th percentiles of durations, not averages of the
+slowest 5% or 1%. The main-analysis quantile convention is linear interpolation:
+for sorted values `x[0]...x[n-1]`, set `r=(n-1)*p`, `j=floor(r)`, and interpolate
+`x[j] + (r-j)*(x[j+1]-x[j])`; at an integer rank use `x[j]`. Population variance
+uses `sum((x-mean)^2)/n`, and SD is its square root. Transition statistics are
+published rounded to six decimals. The redraw/export scripts read these stored
+statistics; they cannot re-estimate them from raw timestamps.
+
+### Blocks, intervals, boundaries and sample versions
+
+| Analysis | Inclusion rule | Denominator |
+|---|---|---|
+| Full retained archive | Intervals ending at heights 2 through 66,187,051 | 66,187,050 |
+| Archive multi-scale windows | Non-overlapping **interval** ranges; first 10k window ends at 2..10,001 | Nominal 10k/100k/1M intervals; final partial window retained |
+| Timing-selected proposer family | 41 disjoint windows; incoming contextual header supplies the first interval | 41 x 10,000 = 410,000 intervals |
+| Release-publication proposer family | 22 disjoint windows; interruption retained | 22 x 100,000 = 2,200,000 intervals |
+| Validator transition at H | Before blocks `[H-w,H-1]`, after `[H,H+w-1]`; crossing interval ending at H excluded | `w-1` internal intervals on each side |
+| Filtered timeout comparison | 100,000 blocks on each side, with the separately documented exclusion | 99,999 per side, except v12 after: 99,998 |
+
+All height ranges are inclusive. For interval-ending heights `[a,b]`, retrieve
+headers `[a-1,b]`; the number of intervals is `b-a+1`, not the header count.
+Context headers are not extra analysis observations. At each archive scale,
+counts sum to 66,187,050; partial tails contain 7,050, 87,050 and 187,050 intervals
+at the 10k, 100k and 1M scales, respectively. These are overlapping views of one
+archive, not independent replications. Block/interval-weighted summaries also
+differ from equal-calendar-day summaries when block production speeds change.
+
+The released proposer aggregates use the completed **63-window** sample, not the
+earlier 48-window working sample. Their consecutive counts sum to **47,987**.
+The manuscript's separate proposer-specific eligibility analysis reports
+**47,986 / 2,609,934**: it drops 63 incoming window edges and three additional
+active-count-crossing edges, removing one consecutive pair. These are different
+estimands, not a rounding discrepancy. The address-level eligibility records are
+**not bundled here**; the 47,986 result cannot be independently recomputed from
+these aggregates. Do not replace the released 47,987 histogram total with it.
+
+Runs are maximal observed segments of the same proposer, not counts of equal
+pairs: a run of length `k` contains `k-1` internal consecutive pairs. Complete-run
+statistics exclude boundary-censored segments. Do not concatenate separate
+windows, even when their height ranges are adjacent.
+
+## Selection, Filtering and Interpretation
+
 - The 41 timing-selected windows and 22 release-publication windows use different
   selection rules. They are not a random sample or a network-wide prevalence
   estimate. The eight displayed windows are illustrative, outcome-informed choices.
+- A block interval is a difference between adjacent block-header timestamps,
+  not a directly measured consensus execution, network, or transaction-finality
+  duration. Proposer equality alone does not identify a failed consensus round.
+- Proposer histograms are absolute counts on a logarithmic y-axis, not conditional
+  probabilities. Group sizes are unequal. Their 0-15 s display hides the
+  `[15,infinity)` overflow bin, but that bin remains in the totals. Zero bins are
+  omitted without adding pseudocounts. Group-normalized comparisons need their own
+  denominators; an exact ECDF requires the raw intervals.
 - `data/proposer` retains all 100,000 intervals per release side, including the
   interruption ending at 6,287,088. `data/timeout` instead uses 100,000 **blocks**
   per side, 99,999 internal intervals, and excludes that interruption in the v12
@@ -107,6 +272,20 @@ typeset manuscript tables; it omits explanatory prose and citations from tables.
 - These comparisons establish descriptive associations, not isolated causal
   effects of validator counts, proposer repetition, or timeout settings.
 
+The single-interruption exclusion is recorded in
+[`excluded_intervals.tsv`](data/timeout/excluded_intervals.tsv). Its two rows
+refer to the **same** interval under different window widths, not two distinct
+halts. Archive-wide summaries retain interruptions; they are not a halt-filtered
+baseline. Nor does the release contain an episode-excluded transition estimate,
+placebo distribution, or block-bootstrap confidence interval. These require
+additional raw-data analysis.
+
+Code/release evidence in `history/` must also be distinguished from settings
+actually used by a mainnet validator. Release publication, an on-chain upgrade
+height, a queried staking parameter boundary, and an effective active-set change
+are different events. The release's marker table is a selected source history,
+not a complete deployment log or proof of local timeout configuration.
+
 ## Raw Data and Scope Limitations
 
 Raw archive databases, the 66-million-row timestamp file, per-interval proposer
@@ -117,12 +296,98 @@ raw timestamps, or the rich-field case-study joins. See
 [acquisition and coverage notes](docs/ACQUISITION.md) before obtaining additional
 data. No unavailable data are presented as downloadable release assets.
 
+### Extraction and audit contract for additional raw data
+
+The intended evidence path is `RPC responses -> validated headers/state -> aligned
+interval records -> window statistics/bins -> figures/tables`. Only the last two
+stages are reproducible with the files in this release. For a new raw-data audit:
+
+1. Fix the chain, height range, node/application versions, query method and
+   collection time. Record the snapshot endpoints and response checksums; retain
+   raw responses separately from parsed rows. A `/status` response alone does not
+   prove complete historical coverage.
+2. Check every requested height for omissions, duplicates and chain identity.
+   Retain timestamp precision and adjacent block/hash relationships. Parse times
+   as integer nanoseconds before subtraction; do not derive subsecond differences
+   from floating-point Unix epoch timestamps. Report invalid/missing observations
+   rather than filling them with zero.
+3. Retrieve both endpoint proposers and the required boundary context. Record
+   which intervals are retained, excluded or censored and why. Do not merge
+   disjoint acquisitions into a run or count shared context twice.
+4. For `delta_h = t_h - t_(h-1)`, retain commit records with their **own** height.
+   To test the preceding-height round hypothesis, use `/commit?height=h-1`, or
+   the `last_commit` in the full block at height `h`; verify its height is `h-1`.
+   Do not label `/commit?height=h` as the preceding round. A compact header or
+   `last_commit_hash` alone does not supply the round or signatures.
+5. For workload/gas fields, retain the execution-result height and transaction
+   linkage. Specify each tested lag explicitly rather than applying one implicit
+   same-height join to round, timestamps and workload. Report availability for
+   slow and reference observations separately.
+6. Audit field states separately: **present zero, present nonzero, absent, null,
+   invalid, and query failure**. Zero is a possible real round/gas value, not a
+   missing-value substitute. The public scripts neither parse these rich fields
+   nor repair or validate the earlier detailed-case parser.
+7. A scheduler or membership analysis needs the height-matched validator set,
+   voting powers, relevant proposer-priority state, rounds and applicable software
+   rules. Retrieve all validator pages and audit state-query schema changes.
+   The active-count regime table cannot supply those missing inputs.
+8. Release the extraction code, a field-presence/alignment audit, input hashes,
+   exclusion ledger and raw-to-aggregate reconciliation together. Redrawing a
+   histogram or passing checksums is not a substitute for this validation.
+
+These are requirements for an auditable extension, **not a claim that this release
+has completed those checks**. For the detailed 75-case results, missing-field
+handling and lag alignment remain unverified by the public package; treat that
+evidence as exploratory rather than a validated diagnostic test.
+
+### Outstanding reproducibility material
+
+| Required material or analysis | Public release status |
+|---|---|
+| Representative raw proposer window, including contextual headers and extractor | Not included |
+| Raw 75-case slow-episode evidence and reference observations, with presence/lag audit | Not included |
+| Historical setting-query responses backing reconstructed boundaries | Hashes/provenance only; response bodies not included |
+| Per-proposer eligibility records and six-setting modal-sensitivity outputs | Not included; baseline aggregates cannot reproduce these analyses |
+| Full-archive proposer/round reanalysis with outcome-independent window selection | Not supplied by v1.0.0; renewed reanalysis has not been completed as of this documentation update |
+
+Future full-archive reanalysis should use the same bounded archive and report
+coverage, failures and selection rules independently of observed delays. The
+existing 63 selected windows remain a selected sample; they are not relabelled as
+an unbiased validation cohort. Any new block-window convention, raw subset or
+recomputed result needs separate provenance and versioning. This documentation
+update does not promote local prototypes to released results.
+
 Local filesystem paths, machine identifiers, connection details, manuscript
 drafts, review notes, and vendor LaTeX templates are excluded. Collection-batch
 identifiers have been replaced by stable neutral aliases. Numerical values and
 window boundaries were not recomputed or altered during packaging. Newlines are
 normalized to LF; original hashes in the inventory refer to the private source
 copies before this public normalization.
+
+## Troubleshooting and Reporting
+
+- **Checksum mismatch:** verify an untouched copy of the same tag/commit. Opening
+  and resaving a TSV in spreadsheet software can change bytes, types or precision.
+  Keep derived edits outside `data/` and do not mix a new README with an old
+  checksum manifest.
+- **Missing NumPy/Matplotlib:** activate the virtual environment and install
+  `requirements.txt` with the same Python interpreter used to run the scripts.
+  The plotting script selects the non-interactive `Agg` backend; no display server
+  is needed. If the font cache is not writable, set `MPLCONFIGDIR` to a writable
+  directory before plotting.
+- **Unexpected count or percentage:** check whether the row counts blocks or
+  intervals, whether it includes the incoming edge, whether it is filtered, and
+  whether the denominator is all intervals, consecutive intervals, or long
+  intervals. Consult the definitions above before pooling families.
+- **Figure number or layout differs from a later manuscript:** use the frozen
+  snapshot mapping and the generated page-index TSVs, not the current manuscript's
+  figure order. The rendering scripts do not regenerate an entire paper PDF.
+
+Please open a [repository issue](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/issues)
+with the dataset version and commit, OS/Python/library versions, exact command,
+affected file/window IDs, expected versus observed output, and verification error.
+Do not post passwords, tokens, private endpoints, or confidential review material.
+Please distinguish an aggregate reproduction issue from a request for raw evidence.
 
 ## Licenses and Attribution
 
@@ -144,11 +409,15 @@ claimed for this dataset or manuscript.
 
 - 全期間の窓別統計、日別統計、Validator数の時系列、設定上限の再構成を収録。
 - Proposer分析は **全63窓・2,610,000区間**。古い48窓版は使用していません。
-- 現在の図1〜4と表1〜8の数値資料をローカルで再生成できます。
+- 2026年10月1日版の図1〜4と表1〜8の数値資料をローカルで再生成できます。
 - 長時間停止を除外する暫定比較と、停止を含むProposer分析は別データです。
 - 公開日は実適用日ではありません。相関を設定変更の因果効果とは解釈しません。
 - 初版は集計データの公開です。生のアーカイブDB、全ブロックの行単位データ、
   75事例の詳細なcommit・round・gasデータは含みません。
+- 検証スクリプトのPASSは、公開集計の整合性の確認です。元データの抽出、
+  欠損値処理、commitの高さ対応まで独立に検証できたことを意味しません。
+- 2026年12月2日の更新は説明の拡充のみです。代表的な生データの追加公開、
+  詳細事例の再監査、選出に依存しない全期間再分析は別途必要です。
 
 検証: `python3 scripts/verify.py`。
 再描画: `python3 scripts/reproduce_figures.py --all-windows`。
