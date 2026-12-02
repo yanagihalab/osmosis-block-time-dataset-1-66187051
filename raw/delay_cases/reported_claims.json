@@ -1,0 +1,20 @@
+{
+  "description": "Numeric statements transcribed from the existing manuscript's detailed pre-transition case-study results for reconciliation only; not a new edit to the manuscript or original case-selection table.",
+  "source_section": "Detailed pre-150-to-120 case study in sections/05_results.tex",
+  "scope": "Same-height round/absence convention for legacy statements; predecessor-aligned results are separate new audit outputs.",
+  "claims": [
+    {"group": "slow_ge10s", "metric": "intervals", "reported": 75},
+    {"group": "slow_ge10s", "metric": "consecutive_count", "reported": 74},
+    {"group": "slow_ge10s", "metric": "current_round_positive", "reported": 74},
+    {"group": "slow_ge10s", "metric": "median_delta_seconds", "reported": 11.174020, "rounding_decimals": 6},
+    {"group": "slow_ge10s", "metric": "median_tx_count", "reported": 13},
+    {"group": "slow_ge10s", "metric": "current_absent_slots_median", "reported": 46},
+    {"group": "reference_lt5s", "metric": "intervals", "reported": 150},
+    {"group": "reference_lt5s", "metric": "consecutive_count", "reported": 4},
+    {"group": "reference_lt5s", "metric": "median_delta_seconds", "reported": 1.443658, "rounding_decimals": 6},
+    {"group": "reference_lt5s", "metric": "median_tx_count", "reported": 3},
+    {"group": "reference_lt5s", "metric": "current_absent_slots_median", "reported": 45},
+    {"group": "episodes", "metric": "episode_count", "reported": 12},
+    {"group": "episodes", "metric": "largest_episode_size", "reported": 57}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "release": "v1.3.0",
+  "packaged_date": "2026-12-02",
+  "asset": "delay75_rpc_details.jsonl.gz",
+  "base_url": "https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/download/v1.3.0/",
+  "asset_sha256": "60cd5d3fda7454feac2f09c7635d35b2c4ef54e18b231070c0e50f0adc579288",
+  "asset_bytes": 20914837,
+  "original_jsonl_sha256": "20feb53388af3a93baf496d138f75825ece7858d0a5a01753eaf25c5a2b6f200",
+  "original_jsonl_bytes": 60657726,
+  "transformation": "Lossless gzip compression; uncompressed JSONL bytes and response bodies unchanged",
+  "records": 794,
+  "methods": {
+    "block": 344,
+    "commit": 225,
+    "block_results": 225
+  },
+  "chain_id": "osmosis-1",
+  "role": "75 slow cases and 150 duration-selected references before 150-to-120 transition",
+  "collection_time_recorded": false,
+  "source_node_version_recorded": false,
+  "original_selection_files_included": false,
+  "privacy_screen": {
+    "response_bodies": 794,
+    "decoded_transactions": 3130
+  }
+}

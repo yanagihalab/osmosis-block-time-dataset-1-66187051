@@ -1,0 +1,49 @@
+{
+  "status": "PASS_WITH_SCOPE_LIMITATIONS",
+  "date": "2026-12-02",
+  "records": 794,
+  "methods": {
+    "block": 344,
+    "commit": 225,
+    "block_results": 225
+  },
+  "intervals": 225,
+  "slow_cases": 75,
+  "reference_intervals": 150,
+  "original_window_blocks": 100000,
+  "original_window_start_height": 29694616,
+  "original_window_end_height": 29794615,
+  "uncompressed_input_sha256": "20feb53388af3a93baf496d138f75825ece7858d0a5a01753eaf25c5a2b6f200",
+  "input_asset_sha256": "60cd5d3fda7454feac2f09c7635d35b2c4ef54e18b231070c0e50f0adc579288",
+  "reported_claims_matched": 13,
+  "reported_claims_tested": 13,
+  "exact_commit_crosschecks_all_blocks": 124,
+  "exact_commit_crosschecks_target_intervals": 106,
+  "original_selection_manifest_available": false,
+  "full_window_selection_reproduced": false,
+  "original_control_pairing_reproduced": false,
+  "window_wide_workload_percentiles_reproduced": false,
+  "consensus_signatures_cryptographically_verified": false,
+  "all_63_window_round_coverage": false,
+  "privacy_screen": {
+    "response_bodies": 794,
+    "decoded_transactions": 3130
+  },
+  "code_sha256": {
+    "scripts/delay_rpc.py": "9e5643a18bf7c5f030b0c321221ecf754c7b831df6fa5894c6d6cef1f5205405",
+    "scripts/audit_delay_cases.py": "5d86f1ba0843531b003fcb3c4e74e8587f358cd52f7a159dc39d49c4fbcf6eff",
+    "scripts/raw_headers.py": "182a58294ef8c9482c301843902747871604087e392f4ac74f3f2df394e2a958"
+  },
+  "output_sha256": {
+    "commit_crosschecks.tsv": "315b4353c250e244f5eb33876ed057a326e81b2d3b0833c457ab0387ebe2887b",
+    "episodes.tsv": "516857e0ecaf6b1f971ea8dc8f46e52f74bb02d421610ddefb4fc4e277b1d4aa",
+    "field_exceptions.tsv": "b904af23b9e6fe67032ab2240ac6295a428652b1f21e882b7baf16afd9c419ad",
+    "field_presence_by_response.tsv": "f3bea9d08d055d764df26ace38f7d412681e399c2747f7b73e364db157816bcc",
+    "field_presence_summary.tsv": "e773e7a3ac5cba7a24047a2e4e0dbe5b3129ba0835eeda98099474773e796365",
+    "group_summary.tsv": "882ad3c69ebff83d9cdaace6233d72f0820e195e714fa59d38372b341bd23a67",
+    "intervals.tsv": "f804d871c32b2a51fbeb592a1738a85cf7f87ffa33cbbe79fd89495c1b3ba5cb",
+    "reported_claims_reconciliation.tsv": "72c0431c3a6abd24c7507171b8f33c3c2f92af9ff3cce3f47f5ddd8a8fbbde72",
+    "response_index.tsv": "80d5ff5aa43b9fb8d88f4ad299470c15b7d5cd1ae7b2d6df3026185b69164c75",
+    "round_proposer_crosstab.tsv": "c03f4b7c2b090428a9a1a669b7793fa168778f8a6814f44bc547e6efcd6f7327"
+  }
+}

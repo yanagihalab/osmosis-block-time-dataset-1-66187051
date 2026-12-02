@@ -154,7 +154,9 @@ the public aggregate tables.
 
 This release does not verify cryptographic consensus signatures, replay the
 proposer scheduler, provide validator membership/jail histories, or expose the
-separate 75-case rich-field responses. `last_commit_hash` is **not a commit round**.
+separate 75-case rich-field responses within these header assets. The latter are
+now published in the [v1.3.0 case audit](DELAY_CASE_AUDIT.md), with different
+coverage and explicit limits. `last_commit_hash` is **not a commit round**.
 Counts cannot recover voting-power or proposer-priority state. Reproduction of
 all targeted intervals demonstrates data/extraction consistency, not causal
 effects or a new unbiased archive-wide estimate. No manuscript or Overleaf files

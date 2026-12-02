@@ -16,7 +16,30 @@ projections, not full original RPC bodies. The 28 v1.0.0 aggregate files remain
 unchanged. Figure/table numbers refer to the frozen manuscript snapshot, not a
 later revision. This supplement does not change the manuscript.
 
-## New: All 63 Windows
+**Version 1.3.0 adds the 75-case rich-RPC audit (2 December 2026).** All 794
+received responses for 75 slow cases and 150 references are published with
+extraction code, field-state ledgers and explicit commit-height alignment.
+The original selection ledger and complete before-window metadata remain pending.
+
+## New: 75 Slow Cases and 150 References
+
+See [the rich-RPC audit guide](docs/DELAY_CASE_AUDIT.md) and
+[published validation](metadata/delay_cases_validation.json). All 13 explicitly
+transcribed numerical claims match the extraction. The audit also distinguishes
+round at `h` from round at `h-1`: reference positives are 28/150 versus 4/150,
+respectively. This is a selected-case audit, not a full-archive mechanism test.
+
+```sh
+python3 scripts/audit_delay_cases.py download --assets outputs/delay75_assets
+python3 scripts/audit_delay_cases.py reproduce \
+  --raw outputs/delay75_assets/delay75_rpc_details.jsonl.gz \
+  --out outputs/delay75_reproduction
+```
+
+No RPC re-query or manuscript edit is performed. Original selection/pairing and
+full-window workload percentiles are not yet independently reproduced.
+
+## All 63 Windows
 
 See [the all-window guide](docs/ALL_WINDOWS.md) for provenance, downloads,
 extraction, boundary handling and validation. Large inputs are release assets,
@@ -30,7 +53,9 @@ not nested ZIPs or files embedded in the source checkout.
 
 All 43 acquisition ranges are covered. This is the complete **targeted** sample,
 not every proposer in the 66-million-block archive or a randomly selected cohort.
-Commit rounds, gas records and the separate 75-case study are **not** included.
+This header component does not contain commit rounds or gas records. The
+separate v1.3.0 audit supplies rich fields for 225 selected intervals, not all
+63 windows.
 
 ```sh
 python3 scripts/verify.py
@@ -65,12 +90,14 @@ testing; it is no longer the publication scope.
 | Redraw the released figures and export table companions | Yes | Published summary rows and histogram counts |
 | Check window coverage, group totals and reported conditional rates | Yes, at aggregate level | Height bounds, denominators and contingency tables |
 | Re-extract timestamps, estimate quantiles/modes, or classify individual proposer pairs | Yes for all 63 targeted windows, not the full archive | Original RPCs for 33 windows; original-header projections for 30; tested extractor |
-| Audit the 75 slow intervals' round, participation and workload joins | No | Original rich-field responses and field-presence audit are not bundled |
+| Audit the 75 slow intervals and 150 references' rich-field joins | Yes, for received fields | Original RPCs, explicit current/predecessor lags, missingness and reconciliation tables in v1.3.0 |
+| Reproduce the 75-case study's original selection and control pairing | Not yet | Original selection ledger and full 100,000-block metadata remain pending |
 | Replay the proposer scheduler or infer validator membership/jail history | No | Counts alone do not supply identities, powers, priorities or historical state |
 
 A successful `verify.py` run establishes checksums and consistency **within the
 published aggregates**. `all_windows.py reproduce` additionally checks extraction
-and classification for all 63 windows. Neither authenticates consensus signatures
+and classification for all 63 windows. `audit_delay_cases.py reproduce` checks the
+separate 225-interval rich-field sample. None authenticates consensus signatures
 or establishes a causal interpretation. There is no end-to-end full-archive
 downloader; the all-window download command retrieves the published existing
 inputs, not fresh RPC responses.
@@ -97,7 +124,7 @@ counted three times as independent observations.
 
 ## Download
 
-Use the [v1.2.0 release](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.2.0)
+Use the [v1.3.0 release](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.3.0)
 or clone this repository. See [CITATION.cff](CITATION.cff) for attribution.
 
 ```sh
@@ -116,7 +143,7 @@ Expected output includes `"status": "PASS"`, `"data_files": 28`,
 separate all-window extractor above for input-level checks). A failed check exits with an error; do not ignore it
 or regenerate checksums to conceal a mismatch.
 
-For this all-window supplement exactly, use `git clone --branch v1.2.0 --depth 1` with the
+For the current supplement exactly, use `git clone --branch v1.3.0 --depth 1` with the
 repository URL. The original [aggregate-only v1.0.0](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.0.0)
 remains available: use `git clone --branch v1.0.0 --depth 1` with
 the repository URL above in a separate directory. The default branch can contain
@@ -188,6 +215,7 @@ git rev-parse HEAD
 | [`data/history`](data/history) | Release/code evidence, URLs, configuration stages, candidate on-chain changes | Table 1; Figure 1(e) |
 | [`raw/representative_headers`](raw/representative_headers) | Original header RPC bodies, chunk manifests and response hashes | Two Figure 3 windows; v1.1.0 supplement |
 | [v1.2.0 release assets](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.2.0) | All 63 windows' inputs; 31 downloadable assets | Complete targeted sample; see `metadata/all_windows_manifest.json` |
+| [`audit/delay_cases`](audit/delay_cases) and [v1.3.0 asset](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.3.0) | Original rich RPCs, 225 interval records and field/alignment ledgers | Separate 75-case audit; not original selection reproduction |
 
 The aggregate file inventory, row counts, sizes, original/public hashes and manuscript
 roles are in [`metadata/datasets.tsv`](metadata/datasets.tsv). Fields and
@@ -344,15 +372,20 @@ data. No unavailable data are presented as downloadable release assets.
 
 **v1.2.0 addition:** timestamp differences, modal estimates and pair classifications
 can now be recomputed for all 63 targeted windows, with original-RPC versus
-header-projection provenance identified per window. The rest of this section
-describes what is still needed for the remaining archive and rich-field case study.
+header-projection provenance identified per window.
+
+**v1.3.0 addition:** all received rich-field responses for 75 slow cases and 150
+references, strict extraction and reconciliation are now public. Original
+selection/pairing and full-window workload percentiles still require additional
+source files. The rest of this section describes the broader audit contract.
 
 ### Extraction and audit contract for additional raw data
 
 The intended evidence path is `RPC responses -> validated headers/state -> aligned
 interval records -> window statistics/bins -> figures/tables`. v1.0.0 supplies the
-last two stages; v1.2.0 also supplies the input-header-to-summary stages for all
-63 windows, but not rich-field or full-archive extraction. For a new raw-data audit:
+last two stages; v1.2.0 supplies the input-header-to-summary stages for all
+63 windows, and v1.3.0 supplies the selected-case rich-field audit. Neither is
+full-archive raw-data extraction. For a new raw-data audit:
 
 1. Fix the chain, height range, node/application versions, query method and
    collection time. Record the snapshot endpoints and response checksums; retain
@@ -377,8 +410,8 @@ last two stages; v1.2.0 also supplies the input-header-to-summary stages for all
    slow and reference observations separately.
 6. Audit field states separately: **present zero, present nonzero, absent, null,
    invalid, and query failure**. Zero is a possible real round/gas value, not a
-   missing-value substitute. The public scripts neither parse these rich fields
-   nor repair or validate the earlier detailed-case parser.
+   missing-value substitute. The new `delay_rpc.py` parser implements these
+   distinctions; it is not the unchanged historical analysis parser.
 7. A scheduler or membership analysis needs the height-matched validator set,
    voting powers, relevant proposer-priority state, rounds and applicable software
    rules. Retrieve all validator pages and audit state-query schema changes.
@@ -387,18 +420,20 @@ last two stages; v1.2.0 also supplies the input-header-to-summary stages for all
    exclusion ledger and raw-to-aggregate reconciliation together. Redrawing a
    histogram or passing checksums is not a substitute for this validation.
 
-Steps 1-3 and the header-derived parts of step 8 are now demonstrated for the two
-raw windows. This is **not a claim that every check above is complete**. For the
-detailed 75-case results, missing-field
-handling and lag alignment remain unverified by the public package; treat that
-evidence as exploratory rather than a validated diagnostic test.
+Header extraction is demonstrated for all 63 windows; missing-field handling and
+lag alignment are audited for the separate 225-interval rich-field sample. This
+is **not a claim that every check above is complete**: original collection time
+and binary version were not recorded for the rich-field file, selection
+companions remain pending, and signatures are not cryptographically verified.
+Treat the selected-case association as exploratory, not a validated diagnostic.
 
 ### Outstanding reproducibility material
 
 | Required material or analysis | Public release status |
 |---|---|
-| Representative raw proposer window, including contextual headers and extractor | Included for two windows; [guide and verification](docs/RAW_SUBSET.md) |
-| Raw 75-case slow-episode evidence and reference observations, with presence/lag audit | Not included |
+| All 63 targeted proposer windows, including contextual headers and extractor | Included; original RPCs for 33, header projections for 30; [guide](docs/ALL_WINDOWS.md) |
+| Raw 75-case evidence and 150 references, with presence/lag audit | Included in v1.3.0; [guide](docs/DELAY_CASE_AUDIT.md) |
+| Original 75-case selection ledger and full before-window metadata | Pending; selection/pairing and workload percentile reproduction remain incomplete |
 | Historical setting-query responses backing reconstructed boundaries | Hashes/provenance only; response bodies not included |
 | Per-proposer eligibility records and six-setting modal-sensitivity outputs | Not included; baseline aggregates cannot reproduce these analyses |
 | Full-archive proposer/round reanalysis with outcome-independent window selection | Not supplied by v1.0.0; renewed reanalysis has not been completed as of this documentation update |
@@ -410,12 +445,13 @@ an unbiased validation cohort. Any new block-window convention, raw subset or
 recomputed result needs separate provenance and versioning. This documentation
 update does not promote local prototypes to released results.
 
-Local filesystem paths, machine identifiers, connection details, manuscript
+In the aggregate packaging, local filesystem paths, machine identifiers, connection details, manuscript
 drafts, review notes, and vendor LaTeX templates are excluded. Collection-batch
 identifiers have been replaced by stable neutral aliases. Numerical values and
 window boundaries were not recomputed or altered during packaging. Newlines are
 normalized to LF; original hashes in the inventory refer to the private source
-copies before this public normalization.
+copies before this public normalization. The v1.3.0 RPC asset instead preserves
+the received JSONL bytes and response bodies unchanged through lossless gzip.
 
 ## Troubleshooting and Reporting
 
@@ -444,15 +480,15 @@ Please distinguish an aggregate reproduction issue from a request for raw eviden
 
 ## Licenses and Attribution
 
-- Data in `data/` and `raw/`, and metadata/documentation: **CC BY 4.0**, see
+- Data in `data/`, `raw/` and `audit/`, release data assets, and metadata/documentation: **CC BY 4.0**, see
   [LICENSE-DATA](LICENSE-DATA).
 - Project-authored code in `scripts/` and `tests/`: **MIT**, see [LICENSE-CODE](LICENSE-CODE).
 - Linked Osmosis, Cosmos SDK, CometBFT, forum and third-party materials retain
   their respective rights. Full third-party source archives and articles are not
   redistributed here. Dependencies retain their own licenses.
 
-Attribute this dataset to Takaaki Yanagihara, cite the version actually used (1.1.0
-for this raw supplement, 1.0.0 for the original aggregates) and its repository
+Attribute this dataset to Takaaki Yanagihara, cite the version actually used (1.3.0
+for this rich-field audit, 1.2.0 for all-window evidence, 1.0.0 for the original aggregates) and its repository
 URL, and identify any modifications you make. No DOI or publication acceptance is
 claimed for this dataset or manuscript.
 
@@ -472,7 +508,12 @@ claimed for this dataset or manuscript.
   欠損値処理、commitの高さ対応まで独立に検証できたことを意味しません。
 - v1.1.0では既存図の比較2窓について生RPC応答1,001件と抽出手順を追加しました。
   20,001ヘッダーから20,000区間を再計算でき、連続担当1,196件と全244ビンが一致します。
-  詳細75事例の再監査、選出に依存しない全期間再分析は別途必要です。
+  この2窓版は履歴・回帰テスト用として維持しています。
+- v1.2.0では全63窓の取得データと抽出手順を公開しました。33窓は元RPC、30窓は
+  元ヘッダーの投影データです。全窓公開は、無作為抽出や全期間検証を意味しません。
+- v1.3.0では75遅延事例・150対照の生RPC応答794件と監査を公開しました。
+  13項目の報告値が一致し、roundの高さ対応と欠損処理を明示しています。
+  元の選出表と10万ブロック分のメタデータは未受領のため、選出・対応付けの完全再現は未完了です。
 
 検証: `python3 scripts/verify.py`。
 再描画: `python3 scripts/reproduce_figures.py --all-windows`。

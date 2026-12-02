@@ -1,0 +1,15 @@
+sample_group	alignment	round	consecutive_proposer	count
+reference_lt5s	current_h	0	0	118
+reference_lt5s	current_h	0	1	4
+reference_lt5s	current_h	1	0	26
+reference_lt5s	current_h	2	0	2
+reference_lt5s	predecessor_h_minus_1	0	0	146
+reference_lt5s	predecessor_h_minus_1	1	1	4
+slow_ge10s	current_h	0	0	1
+slow_ge10s	current_h	1	1	39
+slow_ge10s	current_h	2	1	29
+slow_ge10s	current_h	3	1	6
+slow_ge10s	predecessor_h_minus_1	0	0	1
+slow_ge10s	predecessor_h_minus_1	2	1	39
+slow_ge10s	predecessor_h_minus_1	3	1	29
+slow_ge10s	predecessor_h_minus_1	4	1	6

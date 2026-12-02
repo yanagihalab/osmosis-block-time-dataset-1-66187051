@@ -1,0 +1,14 @@
+group	metric	reported	rounding_decimals	observed	status
+slow_ge10s	intervals	75		75	MATCH
+slow_ge10s	consecutive_count	74		74	MATCH
+slow_ge10s	current_round_positive	74		74	MATCH
+slow_ge10s	median_delta_seconds	11.17402	6	11.174020074	MATCH
+slow_ge10s	median_tx_count	13		13	MATCH
+slow_ge10s	current_absent_slots_median	46		46	MATCH
+reference_lt5s	intervals	150		150	MATCH
+reference_lt5s	consecutive_count	4		4	MATCH
+reference_lt5s	median_delta_seconds	1.443658	6	1.443657681	MATCH
+reference_lt5s	median_tx_count	3		3.0	MATCH
+reference_lt5s	current_absent_slots_median	45		45.0	MATCH
+episodes	episode_count	12		12	MATCH
+episodes	largest_episode_size	57		57	MATCH

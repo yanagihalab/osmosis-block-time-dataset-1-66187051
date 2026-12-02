@@ -3,7 +3,8 @@
 This dictionary describes the unchanged v1.0.0 aggregate tables. For the all-63
 window evidence types, extraction schema and per-interval outputs, see
 [ALL_WINDOWS.md](ALL_WINDOWS.md). The earlier two-window envelope specification
-remains in [RAW_SUBSET.md](RAW_SUBSET.md). Rich-field round/gas data are not supplied.
+remains in [RAW_SUBSET.md](RAW_SUBSET.md). The separate rich-field audit is
+documented in [DELAY_CASE_AUDIT.md](DELAY_CASE_AUDIT.md).
 
 All tabular files are UTF-8 TSV with one header row. Empty cells indicate not
 applicable, unavailable or unverified values, **not zero**. Timestamps explicitly
@@ -124,3 +125,10 @@ row count, size, omitted columns, and intended figure/table use. An original che
 need not match the public checksum after LF normalization or removal of local paths.
 `SHA256SUMS` covers committed release files except itself. Neither checksums nor
 successful aggregate checks prove the correctness of the original extraction.
+
+## Rich-Field Audit Supplement
+
+The separate v1.3.0 tables in `audit/delay_cases/` use explicit current-height and
+predecessor-height fields, with unavailable cells left empty. Their schema and
+missingness definitions are in [DELAY_CASE_AUDIT.md](DELAY_CASE_AUDIT.md#output-dictionary).
+They do not change the 28 aggregate datasets documented above.

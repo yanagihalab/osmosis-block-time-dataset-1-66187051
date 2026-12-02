@@ -4,7 +4,12 @@
 completed proposer windows (2,610,065 acquired headers / 2,610,000 intervals).
 33 windows have original `/blockchain` responses; 30 have original-header
 projections, not full original RPC bodies. See [ALL_WINDOWS.md](ALL_WINDOWS.md)
-for files, commands and limitations. The 75-case rich-field records are not included.
+for files, commands and limitations.
+
+**v1.3.0 update:** the separate 75-case / 150-reference rich-field file is now
+published with a strict extraction and alignment audit. See
+[DELAY_CASE_AUDIT.md](DELAY_CASE_AUDIT.md). Its original selection ledger and
+full before-window metadata remain pending.
 
 ## What This Release Can Reproduce
 
@@ -60,7 +65,8 @@ header at a shared endpoint.
 - The full raw archive and the 66,187,051-row block-time source.
 - Full original RPC bodies for the 30 header-projection windows. All 2,610,000
   targeted intervals can nevertheless be reconstructed from the released headers.
-- Raw commit, round, signatures and gas results for the detailed 75-case study.
+- Original selection/pairing and full-window metadata for the detailed 75-case
+  study; its received raw commit/round/signature/gas responses are now published.
 - Raw historical MaxValidators state-query responses and the conference-range
   reproduction panel.
 - A full history of validator membership, bonded/jail state or voting powers.

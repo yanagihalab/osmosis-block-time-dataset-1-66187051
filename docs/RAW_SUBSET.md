@@ -176,12 +176,12 @@ index. It does not query an RPC or regenerate an original response from a TSV.
 The public standalone parser is a new extraction implementation; it is not
 presented as a byte-identical copy of the historical collection program.
 
-## Remaining evidence gap: detailed slow-episode study
+## Separate Evidence: Detailed Slow-Episode Study
 
-The 75 slow cases and 150 reference observations **are not in this supplement**.
-Their original `rpc_details.jsonl`, case/control height list, selection ledger and
-raw execution/commit responses are still required. They must be screened and
-audited before publication. Do not substitute these August windows for the
+The 75 slow cases and 150 reference observations **are not in this v1.1.0 fixture**.
+The received `rpc_details.jsonl` and execution/commit responses are now published
+in the [v1.3.0 audit](DELAY_CASE_AUDIT.md). The original selection/pairing ledger
+and full before-window metadata remain pending. Do not substitute these August windows for the
 February 2025 episode, reconstruct missing RPC bodies from summary rows, or treat
 an unavailable round/gas field as zero.
 
@@ -200,4 +200,5 @@ an archive-wide mechanism test.
 抽出・照合・テストはPython標準ライブラリだけで実行可能です。
 
 これは代表例の再現性を改善する追加公開であり、無作為抽出や全期間検証ではありません。
-75件の遅延事例の詳細RPC、round・gasの再監査は未完了です。原稿は変更していません。
+75件の遅延事例の詳細RPC、round・gasの監査は別のv1.3.0追加公開に収録しています。
+元の選出・対応付けの完全再現は未完了です。原稿は変更していません。
