@@ -1,33 +1,43 @@
 # Osmosis Block-Time Dataset, Heights 1-66,187,051
 
-Derived research data for **Multi-Scale Analysis of Block-Time Variability and
-Validator-Count Transitions in Osmosis**, manuscript snapshot of 1 October 2026.
+Research data and reproduction code for `osmosis-1`, from 18 June 2021 to
+13 July 2026 (UTC). The archive ends at **height 66,187,051**.
+[日本語概要](#日本語概要) · [初版の再現手順](docs/RELEASE_v1.0.0.md#日本語)
 
-**Version 1.0.0 is an aggregate-data release, not an archive-node dump.** It
-supports reproduction of that snapshot's four figures and numeric companions to the
-eight tables. It does not contain every raw block header, proposer interval,
-transaction, commit, or historical state-query response used by the wider study.
+## Reproduce the cited dataset
 
-**Version 1.2.0 covers all 63 completed proposer windows (2 December 2026).**
-Downloadable evidence and extraction code reproduce all 2,610,000 targeted
-intervals, without selecting representative windows or re-querying an RPC.
-Original RPC responses survive for 33 windows; 30 windows have original-header
-projections, not full original RPC bodies. The 28 v1.0.0 aggregate files remain
-unchanged. Figure/table numbers refer to the frozen manuscript snapshot, not a
-later revision. This supplement does not change the manuscript.
+The manuscript cites **[v1.0.0, 1 October 2026](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.0.0)**.
+For that baseline, use the two named ZIP files below. No archive node, RPC
+endpoint or GPU is needed. The 28 aggregate tables are unchanged on this branch.
 
-**Version 1.3.0 adds the 75-case rich-RPC audit (2 December 2026).** All 794
-received responses for 75 slow cases and 150 references are published with
-extraction code, field-state ledgers and explicit commit-height alignment.
-The original selection ledger and complete before-window metadata remain pending.
+| I want to… | Use |
+|---|---|
+| Inspect the four figures, the 63-window atlas or eight table companions | [Rendered figures and tables (ZIP)](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/download/v1.0.0/reproduced-figures-and-tables-v1.0.0.zip) |
+| Reproduce the baseline from its 28 TSVs | [Data and code (ZIP)](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/download/v1.0.0/osmosis-block-time-dataset-1-66187051-v1.0.0.zip) · [Checksums](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/download/v1.0.0/CHECKSUMS.sha256) · [Step-by-step guide](docs/RELEASE_v1.0.0.md) |
+| Locate a source table or check a denominator | [File inventory](metadata/datasets.tsv) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Definitions](#definitions-and-denominators) |
+| Cite the exact version used in the manuscript | [v1.0.0 citation](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/blob/v1.0.0/CITATION.cff) |
 
-## New: 75 Slow Cases and 150 References
+The figures and table numbers refer to the October 2026 snapshot of *Multi-Scale
+Analysis of Block-Time Variability and Validator-Count Transitions in Osmosis*.
+The baseline summarizes **66,187,050 adjacent intervals**. The proposer analysis
+covers **2,610,000 intervals in 63 selected windows**, not every block in the
+archive. These aggregates cannot reconstruct a full-history consensus-round matrix.
 
-See [the rich-RPC audit guide](docs/DELAY_CASE_AUDIT.md) and
-[published validation](metadata/delay_cases_validation.json). All 13 explicitly
-transcribed numerical claims match the extraction. The audit also distinguishes
-round at `h` from round at `h-1`: reference positives are 28/150 versus 4/150,
-respectively. This is a selected-case audit, not a full-archive mechanism test.
+## Later evidence releases
+
+| Release | Added evidence | Reproduction guide |
+|---|---|---|
+| [v1.1.0](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.1.0) | Two example windows, now a regression fixture | [Raw subset](docs/RAW_SUBSET.md) |
+| [v1.2.0](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.2.0) | All 63 targeted windows: original RPC responses for 33, header projections for 30 | [All windows](docs/ALL_WINDOWS.md) |
+| [v1.3.0](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.3.0) | 794 RPC responses for 75 slow cases and 150 references | [Delay-case audit](docs/DELAY_CASE_AUDIT.md) |
+
+### 75 Slow Cases and 150 References
+
+All 13 [reported numerical checks](metadata/delay_cases_validation.json) match
+the extraction. Among the 150 references, 28 have a positive round at `h` but
+only four at `h-1`. These heights answer different questions; see the
+[alignment and field definitions](docs/DELAY_CASE_AUDIT.md). The original
+selection ledger and complete before-window metadata remain pending.
 
 ```sh
 python3 scripts/audit_delay_cases.py download --assets outputs/delay75_assets
@@ -36,8 +46,8 @@ python3 scripts/audit_delay_cases.py reproduce \
   --out outputs/delay75_reproduction
 ```
 
-No RPC re-query or manuscript edit is performed. Original selection/pairing and
-full-window workload percentiles are not yet independently reproduced.
+No RPC re-query is performed. Original selection/pairing and full-window
+workload percentiles are not yet independently reproduced.
 
 ## All 63 Windows
 
@@ -64,7 +74,10 @@ python3 scripts/all_windows.py download --assets outputs/all63_assets
 python3 scripts/all_windows.py reproduce --assets outputs/all63_assets --out outputs/all63_reproduction
 ```
 
-These commands use only the Python standard library. Downloading requires network
+These commands use only the Python standard library. The test suite also checks
+the 28 cited input tables and regenerates all eight numeric companions against
+the [v1.0.0 reference hashes](metadata/v1.0.0_table_checksums.sha256) in a
+temporary directory. Downloading the v1.2.0 evidence requires network
 access; extraction runs offline. Use a new reproduction output directory.
 Expected results: **2,610,000 intervals, 47,987 consecutive intervals and 7,686
 exactly matched histogram cells**. See [the audit](metadata/all_windows_validation.json)
@@ -124,8 +137,8 @@ counted three times as independent observations.
 
 ## Download
 
-Use the [v1.3.0 release](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.3.0)
-or clone this repository. See [CITATION.cff](CITATION.cff) for attribution.
+For the cited baseline, follow the [v1.0.0 guide](docs/RELEASE_v1.0.0.md).
+For the later audit scripts and offline tests, clone the current branch:
 
 ```sh
 git clone https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051.git
@@ -143,13 +156,10 @@ Expected output includes `"status": "PASS"`, `"data_files": 28`,
 separate all-window extractor above for input-level checks). A failed check exits with an error; do not ignore it
 or regenerate checksums to conceal a mismatch.
 
-For the current supplement exactly, use `git clone --branch v1.3.0 --depth 1` with the
-repository URL. The original [aggregate-only v1.0.0](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.0.0)
-remains available: use `git clone --branch v1.0.0 --depth 1` with
-the repository URL above in a separate directory. The default branch can contain
-later documentation clarifications. Record `git rev-parse HEAD` alongside the
-dataset version. Verify files against the `SHA256SUMS` from the **same checkout**;
-the original release tag is not rewritten by documentation updates.
+For the exact v1.3.0 audit checkout, add `--branch v1.3.0 --depth 1` to
+`git clone`. Record `git rev-parse HEAD` alongside the version and use the
+`SHA256SUMS` from the **same checkout**. The default branch can include later
+documentation and tests. See [CITATION.cff](CITATION.cff) for the audit citation.
 
 ## Reproduce Figures and Tables
 
@@ -436,7 +446,7 @@ Treat the selected-case association as exploratory, not a validated diagnostic.
 | Original 75-case selection ledger and full before-window metadata | Pending; selection/pairing and workload percentile reproduction remain incomplete |
 | Historical setting-query responses backing reconstructed boundaries | Hashes/provenance only; response bodies not included |
 | Per-proposer eligibility records and six-setting modal-sensitivity outputs | Not included; baseline aggregates cannot reproduce these analyses |
-| Full-archive proposer/round reanalysis with outcome-independent window selection | Not supplied by v1.0.0; renewed reanalysis has not been completed as of this documentation update |
+| Full-archive proposer/round reanalysis | Not included in v1.0.0 through v1.3.0; the 225 selected intervals are not a full-history estimate |
 
 Future full-archive reanalysis should use the same bounded archive and report
 coverage, failures and selection rules independently of observed delays. The
@@ -494,11 +504,13 @@ claimed for this dataset or manuscript.
 
 ## 日本語概要
 
-このリポジトリは、Osmosisの高さ **1〜66,187,051** を対象とした原稿の
-集計データと再描画コードを公開するものです。終端以降のメインネットは含みません。
+原稿の引用先は **[v1.0.0（2026年10月1日）](https://github.com/yanagihalab/osmosis-block-time-dataset-1-66187051/releases/tag/v1.0.0)** です。
+[初版の再現手順](docs/RELEASE_v1.0.0.md#日本語)から、集計データ28点と図表を検証できます。
+対象はOsmosisの高さ **1〜66,187,051** で、終端より後のブロックは含みません。
 
 - 全期間の窓別統計、日別統計、Validator数の時系列、設定上限の再構成を収録。
-- Proposer分析は **全63窓・2,610,000区間**。古い48窓版は使用していません。
+- 全期間のブロック間隔は **66,187,050区間**、Proposer分析は選定した **63窓・2,610,000区間** です。
+- 全期間の同一ProposerペアのRound遷移表は、v1.0.0〜v1.3.0の公開資料だけでは再現できません。
 - 2026年10月1日版の図1〜4と表1〜8の数値資料をローカルで再生成できます。
 - 長時間停止を除外する暫定比較と、停止を含むProposer分析は別データです。
 - 公開日は実適用日ではありません。相関を設定変更の因果効果とは解釈しません。
